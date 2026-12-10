@@ -241,7 +241,6 @@ utm_content=<место>      # уникально для каждой ссыл�
 | `igtl-geo-au/README.md`: регистрация внизу | haai-register | `geo-au-footer` |
 | `igtl-geo-au/README.md`: сайт внизу | igamingtextlab.com | `geo-au-site` |
 | `docs/index.html` (общая страница, `utm_medium=landing`): шапка | igamingtextlab.com | `hub-header` |
-| `docs/index.html` (`utm_medium=landing`): кнопка в шапке | haai-register | `hub-header-cta` |
 | `docs/index.html` (`utm_medium=landing`): блок $40 | haai-register | `hub-cta` |
 | `docs/index.html` (`utm_medium=landing`): подвал | igamingtextlab.com | `hub-footer` |
 | `docs/geo-au/index.html` (`utm_medium=landing`): шапка | igamingtextlab.com | `geo-au-landing-header` |
