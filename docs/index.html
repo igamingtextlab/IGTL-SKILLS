@@ -22,105 +22,213 @@
 <meta name="twitter:description" content="AI Humanizer plus market skills for Germany, the UK and Australia. Free download.">
 <meta name="twitter:image" content="https://igamingtextlab.github.io/IGTL-SKILLS/og-skills.jpg">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
-  :root{--bg:#171717;--fg:#fff;--muted:#bdbdbd;--accent:#c6ff34;--card:#222}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
-  a{color:var(--accent)}
-  .wrap{max-width:960px;margin:0 auto;padding:40px 20px 64px}
-  header{display:flex;align-items:center;gap:14px}
-  header img{height:40px}
-  header a{color:var(--fg);text-decoration:none;font-weight:600}
-  .tag{display:inline-block;margin-top:48px;background:var(--accent);color:var(--bg);font-weight:700;font-size:14px;letter-spacing:1px;padding:5px 12px;border-radius:5px}
-  h1{font-size:clamp(36px,7vw,60px);line-height:1.05;margin:16px 0 0;letter-spacing:-1px}
-  h1 em{font-style:normal;color:var(--accent)}
-  .lead{font-size:20px;color:var(--muted);margin:18px 0 0;max-width:760px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:40px}
-  .skill{background:var(--card);border-radius:12px;padding:24px;display:flex;flex-direction:column}
-  .skill .mk{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--accent)}
-  .skill h2{margin:6px 0 8px;font-size:24px}
-  .skill p{margin:0 0 18px;color:var(--muted);font-size:16px}
-  .skill .btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
-  .btn{display:inline-block;padding:11px 18px;border-radius:8px;font-weight:700;text-decoration:none;font-size:15px}
-  .btn.primary{background:var(--accent);color:var(--bg)}
-  .btn.ghost{border:2px solid #444;color:var(--fg)}
-  h3{margin:48px 0 10px;font-size:24px}
-  ol li{margin:6px 0}
-  .card{background:var(--card);border-radius:10px;padding:22px 24px;margin-top:40px;border-left:4px solid var(--accent)}
-  .card p{margin:0 0 12px}
-  footer{margin-top:56px;padding-top:20px;border-top:1px solid #333;color:var(--muted);font-size:14px}
-  footer a{margin-right:16px}
+  :root{
+    --purple:#7f3aef; --purple-h:#6d2ad9; --lime:#c6ff34; --lime-h:#b8f524;
+    --ink:#161616; --bg:#fff; --fg:#161616; --fg-mut:rgba(22,22,22,.62);
+    --panel:#161616; --panel-mut:rgba(255,255,255,.72);
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --pad:64px; --r:8px; --r-sm:6px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);font-weight:300;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:100%;max-width:1440px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+  h1,h2,h3{font-family:var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:-.03em}
+
+  /* header */
+  .hdr{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #ececec}
+  .hdr-in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+  .logo{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:15px;text-transform:uppercase;letter-spacing:-.02em}
+  .logo img{width:56px;height:27px}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:-.02em;border-radius:var(--r-sm);border:1px solid transparent;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+  .btn-sm{font-size:14px;padding:8px 18px;min-height:36px}
+  .btn-lg{font-size:clamp(15px,1.25vw,20px);padding:0 28px;height:clamp(46px,3.6vw,58px)}
+  .btn-pri{background:var(--purple);border-color:var(--purple);color:#fff}
+  .btn-pri:hover{background:var(--purple-h);border-color:var(--purple-h)}
+  .btn-out{background:#fff;border-color:var(--ink);color:var(--ink)}
+  .btn-out:hover{background:var(--ink);color:#fff}
+  .btn-lime{background:var(--lime);border-color:var(--lime);color:#000}
+  .btn-lime:hover{background:var(--lime-h);border-color:var(--lime-h)}
+  .btn-ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+  .btn-ghost:hover{border-color:#fff}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:url('assets/hero-grid.svg') center/cover no-repeat}
+  .hero-in{position:relative;display:grid;grid-template-columns:1fr 1.15fr;align-items:end;gap:24px;min-height:560px}
+  .hero-art{align-self:end;display:flex;justify-content:center}
+  .hero-art img{width:100%;max-width:440px;height:auto;transform:translateY(12px)}
+  .hero-copy{padding:72px 0 64px}
+  .tag{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--purple);margin-bottom:18px}
+  .hero h1{font-size:clamp(32px,4vw,60px);line-height:1.15;letter-spacing:-.054em}
+  .lead{margin-top:24px;font-size:clamp(17px,1.35vw,22px);line-height:1.42;color:var(--fg-mut);max-width:560px}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+
+  /* skills */
+  .sec{padding:80px 0}
+  .sec h2{font-size:clamp(28px,3.2vw,48px);line-height:1.13;letter-spacing:-.06em;margin-bottom:36px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .card{background:var(--panel);color:#fff;border-radius:var(--r);padding:28px 26px 26px;display:flex;flex-direction:column;min-height:400px;position:relative;overflow:hidden}
+  .mk{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--lime)}
+  .card h3{margin-top:auto;padding-top:56px;font-size:28px;line-height:1.13;text-transform:none;letter-spacing:-.02em}
+  .card p{margin-top:12px;font-size:16px;line-height:1.35;color:var(--panel-mut)}
+  .card-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .code{position:absolute;right:20px;top:18px;font-family:var(--mono);font-size:64px;line-height:1;color:rgba(255,255,255,.08)}
+
+  /* install */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+  .step{border:1px solid #e4e4e4;border-radius:var(--r);padding:26px}
+  .step::before{counter-increment:s;content:"0" counter(s);display:block;font-family:var(--mono);font-size:14px;color:var(--purple);margin-bottom:14px}
+  .step p{font-size:17px;line-height:1.4}
+  .step b{font-weight:500}
+
+  /* cta */
+  .cta{background:var(--ink);color:#fff;border-radius:var(--r);padding:56px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+  .cta h2{margin:0;font-size:clamp(26px,3vw,44px);line-height:1.05;letter-spacing:-.06em}
+  .cta h2 em{font-style:normal;color:var(--lime)}
+  .cta p{margin-top:14px;color:var(--panel-mut);font-size:17px;max-width:560px}
+
+  /* footer */
+  .ftr{background:var(--ink);color:#fff;margin-top:80px}
+  .ftr-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:40px;padding-bottom:40px}
+  .ftr a{font-family:var(--mono);font-size:14px;text-transform:uppercase;color:rgba(255,255,255,.72);margin-right:22px}
+  .ftr a:hover{color:var(--lime)}
+  .ftr small{display:block;margin-top:10px;color:rgba(255,255,255,.5);font-size:13px}
+
+  @media (max-width:1100px){ .grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:820px){
+    :root{--pad:20px}
+    .hero-in{grid-template-columns:1fr;min-height:0}
+    .hero-art{order:2}
+    .hero-art img{max-width:300px}
+    .hero-copy{padding:40px 0 8px}
+    .hdr-cta{display:none}
+    .sec{padding:56px 0}
+    .steps{grid-template-columns:1fr}
+    .cta{padding:36px 24px}
+  }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr} .card{min-height:0} .hero-btns .btn{flex:1 1 100%} }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img src="geo-uk/logo-white.svg" alt="">
-    <a href="https://igamingtextlab.com/?utm_source=github&utm_medium=landing&utm_campaign=igtl-skills&utm_content=hub-header">iGamingTextLab</a>
-  </header>
 
-  <span class="tag">FREE CLAUDE SKILLS</span>
-  <h1>Claude Skills<br><em>for iGaming content</em></h1>
-  <p class="lead">Free skills from the iGamingTextLab editorial team. Write, check and localise casino and betting copy with Claude — without AI-text patterns and with market rules for Germany, the UK and Australia.</p>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="https://igamingtextlab.com/?utm_source=github&utm_medium=landing&utm_campaign=igtl-skills&utm_content=hub-header">
+      <img src="assets/logo.svg" alt="iGamingTextLab" width="56" height="27"><span>iGamingTextLab</span>
+    </a>
+    <a class="btn btn-pri btn-sm hdr-cta" href="https://client.igamingtextlab.com/haai-register?utm_source=github&utm_medium=landing&utm_campaign=igtl-skills&utm_content=hub-header-cta">Get $40 credit</a>
+  </div>
+</header>
 
-  <div class="grid">
-    <div class="skill">
-      <span class="mk">EN · RU</span>
-      <h2>AI Humanizer</h2>
-      <p>Rewrites or writes iGaming copy without the patterns that make text read as AI-generated. Keeps every bonus condition and fact.</p>
-      <div class="btns">
-        <a class="btn primary" href="https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest/download/iGamingTextLab-ai-humanizer.skill">⬇ Download</a>
-        <a class="btn ghost" href="https://github.com/igamingtextlab/IGTL-SKILLS/tree/main/igaming-ai-humanizer">Details</a>
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-art"><img src="assets/hero-art.webp" alt="" width="1572" height="1592"></div>
+      <div class="hero-copy">
+        <span class="tag">Free Claude Skills</span>
+        <h1>iGaming content<br>skills for Claude</h1>
+        <p class="lead">Built by the iGamingTextLab editorial team. Write, check and localise casino and betting copy with Claude — without AI-text patterns and with market rules for Germany, the UK and Australia.</p>
+        <div class="hero-btns">
+          <a class="btn btn-pri btn-lg" href="#skills">Choose a skill</a>
+          <a class="btn btn-out btn-lg" href="https://github.com/igamingtextlab/IGTL-SKILLS">View on GitHub</a>
+        </div>
       </div>
     </div>
-    <div class="skill">
-      <span class="mk">DE · GERMANY</span>
-      <h2>GEO Germany</h2>
-      <p>Writes and checks German iGaming copy for the German market: GGL Whitelist status, product rules, German formats.</p>
-      <div class="btns">
-        <a class="btn primary" href="https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest/download/iGamingTextLab-geo-germany.skill">⬇ Download</a>
-        <a class="btn ghost" href="https://github.com/igamingtextlab/IGTL-SKILLS/tree/main/igtl-geo-germany">Details</a>
+  </section>
+
+  <section class="sec" id="skills">
+    <div class="wrap">
+      <h2>Available skills</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="code">AI</span>
+          <span class="mk">EN · RU</span>
+          <h3>AI Humanizer</h3>
+          <p>Rewrites or writes iGaming copy without the patterns that make text read as AI-generated. Keeps every bonus condition and fact.</p>
+          <div class="card-btns">
+            <a class="btn btn-lime btn-sm" href="https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest/download/iGamingTextLab-ai-humanizer.skill">Download</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/igamingtextlab/IGTL-SKILLS/tree/main/igaming-ai-humanizer">Details</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="code">DE</span>
+          <span class="mk">Germany</span>
+          <h3>GEO Germany</h3>
+          <p>Writes and checks German iGaming copy for the German market: GGL Whitelist status, product rules, German formats.</p>
+          <div class="card-btns">
+            <a class="btn btn-lime btn-sm" href="https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest/download/iGamingTextLab-geo-germany.skill">Download</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/igamingtextlab/IGTL-SKILLS/tree/main/igtl-geo-germany">Details</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="code">GB</span>
+          <span class="mk">United Kingdom</span>
+          <h3>GEO United Kingdom</h3>
+          <p>Writes, checks and localises British English iGaming copy: Gambling Commission register, GB product rules, CAP Code.</p>
+          <div class="card-btns">
+            <a class="btn btn-lime btn-sm" href="https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest/download/iGamingTextLab-geo-uk.skill">Download</a>
+            <a class="btn btn-ghost btn-sm" href="geo-uk/">Details</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="code">AU</span>
+          <span class="mk">Australia</span>
+          <h3>AU Content Check</h3>
+          <p>Checks iGaming texts for Australia before you publish: licence claims, Interactive Gambling Act, inducements, BetStop, en-AU.</p>
+          <div class="card-btns">
+            <a class="btn btn-lime btn-sm" href="https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest/download/iGamingTextLab-geo-au.skill">Download</a>
+            <a class="btn btn-ghost btn-sm" href="geo-au/">Details</a>
+          </div>
+        </article>
       </div>
     </div>
-    <div class="skill">
-      <span class="mk">GB · UNITED KINGDOM</span>
-      <h2>GEO United Kingdom</h2>
-      <p>Writes, checks and localises British English iGaming copy: Gambling Commission register, GB product rules, CAP Code.</p>
-      <div class="btns">
-        <a class="btn primary" href="https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest/download/iGamingTextLab-geo-uk.skill">⬇ Download</a>
-        <a class="btn ghost" href="geo-uk/">Details</a>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <h2>Install in one minute</h2>
+      <div class="steps">
+        <div class="step"><p>Turn on <b>Code execution and file creation</b> in Claude: Settings &gt; Capabilities.</p></div>
+        <div class="step"><p>Download a <b>.skill</b> file above.</p></div>
+        <div class="step"><p>Open it in Claude (desktop or web) and click <b>Save skill</b>.</p></div>
       </div>
     </div>
-    <div class="skill">
-      <span class="mk">AU · AUSTRALIA</span>
-      <h2>AU Content Check</h2>
-      <p>Checks iGaming texts for Australia before you publish: licence claims, Interactive Gambling Act, inducements, BetStop, en-AU.</p>
-      <div class="btns">
-        <a class="btn primary" href="https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest/download/iGamingTextLab-geo-au.skill">⬇ Download</a>
-        <a class="btn ghost" href="geo-au/">Details</a>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Get <em>$40</em> in free credit</h2>
+          <p>Test iGamingTextLab services — iGaming copy written or checked by our editors, in 68 languages for 103 markets.</p>
+        </div>
+        <a class="btn btn-lime btn-lg" href="https://client.igamingtextlab.com/haai-register?utm_source=github&utm_medium=landing&utm_campaign=igtl-skills&utm_content=hub-cta">Register and get $40</a>
       </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="logo"><img src="assets/logo-white.svg" alt="" width="56" height="27"><span>iGamingTextLab</span></div>
+    <div>
+      <a href="https://igamingtextlab.com/?utm_source=github&utm_medium=landing&utm_campaign=igtl-skills&utm_content=hub-footer">Website</a>
+      <a href="https://github.com/igamingtextlab/IGTL-SKILLS">GitHub</a>
+      <a href="mailto:order@igamingtextlab.com">Email</a>
+      <a href="https://t.me/igamingtextlab">Telegram</a>
+      <small>© iGamingTextLab · Skills licensed under <a style="margin:0;text-transform:none;font-family:var(--sans)" href="https://github.com/igamingtextlab/IGTL-SKILLS/blob/main/LICENSE">CC BY 4.0</a></small>
     </div>
   </div>
+</footer>
 
-  <h3>Install in one minute</h3>
-  <ol>
-    <li>Turn on <b>Code execution and file creation</b> in Claude: Settings &gt; Capabilities.</li>
-    <li>Download a <code>.skill</code> file above.</li>
-    <li>Open it in Claude (desktop or web) and click <b>Save skill</b>.</li>
-  </ol>
-
-  <div class="card">
-    <p><b>🎁 Get $40 in free credit</b> to test iGamingTextLab services — iGaming copy written or checked by our editors, in 68 languages for 103 markets.</p>
-    <a class="btn primary" href="https://client.igamingtextlab.com/haai-register?utm_source=github&utm_medium=landing&utm_campaign=igtl-skills&utm_content=hub-cta">Register and get $40 →</a>
-  </div>
-
-  <footer>
-    <a href="https://igamingtextlab.com/?utm_source=github&utm_medium=landing&utm_campaign=igtl-skills&utm_content=hub-footer">igamingtextlab.com</a>
-    <a href="https://github.com/igamingtextlab/IGTL-SKILLS">GitHub</a>
-    <a href="mailto:order@igamingtextlab.com">order@igamingtextlab.com</a>
-    <a href="https://t.me/igamingtextlab">Telegram</a>
-    <p>© iGamingTextLab · <a href="https://github.com/igamingtextlab/IGTL-SKILLS/blob/main/LICENSE">CC BY 4.0</a></p>
-  </footer>
-</div>
 </body>
 </html>
