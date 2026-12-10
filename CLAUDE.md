@@ -27,6 +27,7 @@ IGTL-SKILLS/
 ├── LICENSE                       # CC BY 4.0
 ├── .gitignore                    # исключает dist/
 ├── docs/                         # GitHub Pages: посадочные страницы скиллов с картинкой для соцсетей
+│   ├── index.html                # общая страница всех скиллов (og-skills.jpg 1200×630)
 │   ├── geo-uk/                   # index.html, og-gb.jpg (1200×630), logo-white.svg
 │   └── geo-au/                   # index.html, og-au-v2.jpg (1200×630), logo-white.svg
 ├── scripts/
@@ -239,6 +240,9 @@ utm_content=<место>      # уникально для каждой ссыл�
 | `igtl-geo-au/README.md`: блок $40 вверху | haai-register | `geo-au-cta` |
 | `igtl-geo-au/README.md`: регистрация внизу | haai-register | `geo-au-footer` |
 | `igtl-geo-au/README.md`: сайт внизу | igamingtextlab.com | `geo-au-site` |
+| `docs/index.html` (общая страница, `utm_medium=landing`): шапка | igamingtextlab.com | `hub-header` |
+| `docs/index.html` (`utm_medium=landing`): блок $40 | haai-register | `hub-cta` |
+| `docs/index.html` (`utm_medium=landing`): подвал | igamingtextlab.com | `hub-footer` |
 | `docs/geo-au/index.html` (`utm_medium=landing`): шапка | igamingtextlab.com | `geo-au-landing-header` |
 | `docs/geo-au/index.html` (`utm_medium=landing`): блок $40 | haai-register | `geo-au-landing-cta` |
 | `docs/geo-au/index.html` (`utm_medium=landing`): подвал | igamingtextlab.com | `geo-au-landing-footer` |
