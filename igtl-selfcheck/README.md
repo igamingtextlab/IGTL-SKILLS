@@ -6,7 +6,7 @@
 
 <p align="center">
   A free Claude skill for checking AI-generated iGaming texts before you publish: model leftovers, market formats, conflicting bonus terms and every fact to verify. For SEOs who aren't editors.<br/>
-  By <a href="https://igamingtextlab.com/?utm_source=github&utm_medium=readme&utm_campaign=igtl-skills&utm_content=selfcheck-header">iGamingTextLab</a> · version 1.1 · updated 21 December 2026
+  By <a href="https://igamingtextlab.com/?utm_source=github&utm_medium=readme&utm_campaign=igtl-skills&utm_content=selfcheck-header">iGamingTextLab</a> · version 1.2 · updated 22 December 2026
 </p>
 
 <p align="center">
@@ -110,6 +110,7 @@ An installed skill does not update itself. When a new version is released, downl
 
 | Version | Date | Changes |
 | :---- | :---- | :---- |
+| 1.2 | 22.12.2026 | Fewer false conflicts when a bonus and a minimum deposit or maximum bet are in one sentence; the script no longer fails on Windows consoles with a legacy encoding |
 | 1.1 | 21.12.2026 | Instructions and README in English; description shortened to fit the 200-character limit |
 | 1.0 | 21.12.2026 | First version, in Russian |
 

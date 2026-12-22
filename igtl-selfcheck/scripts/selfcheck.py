@@ -734,10 +734,49 @@ def extract_numbers(seg, country, year):
     return nums, dates
 
 
-def classify_param(seg, num):
+CLAUSE_SEP_RE = re.compile(
+    r"[,;()]|\b(?:and|und|и|а|y|e|et|i|ve|en|och|og|și|plus|while)\b", re.I)
+
+
+def _belongs_to_other(text, num, nums, ks, ke):
+    """True if the keyword at ks:ke describes a neighbouring number, not this one.
+
+    "Bonus 100 €, minimum deposit 10 €": "minimum deposit" is close to 100 but describes 10.
+    """
+    if num["unit"] == "x":
+        return False
+    same = [n for n in nums if n is not num and n["unit"] == num["unit"]]
+    if ks >= num["end"]:
+        nxt = next((n for n in same if n["start"] >= ke), None)
+        if nxt is None or CLAUSE_SEP_RE.search(text[ke:nxt["start"]]):
+            return False
+        gap = text[num["end"]:ks]
+        return bool(CLAUSE_SEP_RE.search(gap)) or len(gap) > nxt["start"] - ke
+    if ke <= num["start"]:
+        between = text[ke:num["start"]]
+        after = text[num["end"]:num["end"] + 25]
+        other_kw = any(rx.search(between) for rx in PARAM_RES.values())
+        if any(ke <= n["start"] < num["start"] for n in same):
+            # the keyword already has a number: "max bet £8 with a £100 bonus"
+            cur = re.escape(num["cur"] or "")
+            return other_kw or any(re.match(r"\s*(?:%s)?\s*(?:%s)" % (cur, rx.pattern), after, re.I)
+                                   for rx in PARAM_RES.values())
+        prv = next((n for n in reversed(same) if n["end"] <= ks), None)
+        if prv is None:
+            return False
+        gap = text[prv["end"]:ks]
+        if CLAUSE_SEP_RE.search(gap):
+            return False
+        return other_kw or (bool(CLAUSE_SEP_RE.search(between))
+                            and not gap.replace(prv["cur"] or "", "").strip())
+    return False
+
+
+def classify_param(seg, num, nums=()):
     """Nearest parameter keyword within the same sentence and 60 characters."""
     ss, se = seg.sent_span(num["start"])
     sent = seg.text[ss:se]
+    nums = [n for n in nums if ss <= n["start"] < se]
     best = None
     for name, rx in PARAM_RES.items():
         for m in rx.finditer(sent):
@@ -748,7 +787,7 @@ def classify_param(seg, num):
                 dist = ks - num["end"]
             else:
                 dist = 0
-            if dist > 60:
+            if dist > 60 or _belongs_to_other(seg.text, num, nums, ks, ke):
                 continue
             # a multiplier is a wager unless it sits next to max win or max bet
             if num["unit"] == "x" and name not in ("wager", "max_win", "max_bet", "withdrawal_limit"):
@@ -1051,7 +1090,7 @@ def run(path, country, year):
     for seg in segs:
         nums, dates = extract_numbers(seg, country, year)
         for n in nums:
-            param = classify_param(seg, n)
+            param = classify_param(seg, n, nums)
             item = {**seg.where(n["start"]), "raw": n["raw"], "unit": n["unit"],
                     "value": n["value"], "context": seg.ctx(n["start"], n["end"], 60)}
             if n["cur"]:
@@ -1186,6 +1225,9 @@ def main():
     ap.add_argument("--year", type=int, default=datetime.date.today().year)
     ap.add_argument("--format", choices=("json", "text"), default="json")
     a = ap.parse_args()
+    # a Windows console may use a legacy code page that cannot print the report
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     try:
         r = run(a.file, a.country, a.year)
     except (OSError, zipfile.BadZipFile, KeyError) as e:

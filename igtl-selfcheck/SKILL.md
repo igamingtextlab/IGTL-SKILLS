@@ -5,7 +5,7 @@ description: "Use to check an AI-generated iGaming text before publishing: model
 
 # iGaming text self-check
 
-*iGamingTextLab (iGTL) · v1.1 · updated 21.12.2026*
+*iGamingTextLab (iGTL) · v1.2 · updated 22.12.2026*
 
 The skill helps someone who generates iGaming texts themselves, and is not an editor, check a text before publishing: a casino, slot or sportsbook review, a bonus page, a landing page, FAQ or meta tags, in any language. The check has two parts. A script does the mechanical part: it finds what the model left behind and lists everything that has to be verified. Whether the text is true is for the person to decide, and the skill shows them where to look.
 
