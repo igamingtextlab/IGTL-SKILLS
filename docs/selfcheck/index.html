@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iGaming Text Self-Check — free Claude skill by iGamingTextLab</title>
+<meta name="description" content="A free Claude skill for checking AI-generated iGaming texts before publishing: model leftovers, number, currency and date formats, conflicting bonus terms and facts to verify. For SEOs who aren't editors.">
+<link rel="canonical" href="https://igamingtextlab.github.io/IGTL-SKILLS/selfcheck/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iGamingTextLab">
+<meta property="og:title" content="iGaming Text Self-Check — free Claude skill">
+<meta property="og:description" content="Check AI-generated iGaming texts before you publish: model leftovers, market formats, conflicting bonus terms and every fact to verify. Free download from iGamingTextLab.">
+<meta property="og:url" content="https://igamingtextlab.github.io/IGTL-SKILLS/selfcheck/">
+<meta property="og:image" content="https://igamingtextlab.github.io/IGTL-SKILLS/selfcheck/og-selfcheck.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Check AI-generated iGaming texts before you publish — Claude skill by iGamingTextLab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iGaming Text Self-Check — free Claude skill">
+<meta name="twitter:description" content="Check AI-generated iGaming texts before you publish: model leftovers, market formats, conflicting bonus terms and every fact to verify. Free download from iGamingTextLab.">
+<meta name="twitter:image" content="https://igamingtextlab.github.io/IGTL-SKILLS/selfcheck/og-selfcheck.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#000;--fg:#fff;--muted:rgba(255,255,255,.62);--card:#161616;
+    --lime:#c6ff34;--lime-h:#b8f524;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--lime)}
+  b{font-weight:500}
+  .wrap{max-width:880px;margin:0 auto;padding:40px 20px 64px}
+  header{display:flex;align-items:center;gap:14px}
+  header img{width:56px;height:27px}
+  header a{color:var(--fg);text-decoration:none;font-family:var(--mono);text-transform:uppercase;font-size:15px;letter-spacing:-.02em}
+  .tag{display:inline-block;margin-top:48px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--lime)}
+  h1,h2{font-family:var(--mono);font-weight:400;text-transform:uppercase}
+  h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:14px 0 0;letter-spacing:-.054em}
+  h1 em{font-style:normal;color:var(--lime)}
+  h2{margin:48px 0 12px;font-size:22px;letter-spacing:-.03em}
+  .lead{font-size:19px;color:var(--muted);margin:18px 0 0}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);text-transform:uppercase;letter-spacing:-.02em;padding:11px 20px;min-height:44px;border-radius:6px;text-decoration:none;font-size:14px;border:1px solid transparent;transition:background .15s,border-color .15s}
+  .btn.primary{background:var(--lime);border-color:var(--lime);color:#000}
+  .btn.primary:hover{background:var(--lime-h);border-color:var(--lime-h)}
+  .btn.ghost{border-color:rgba(255,255,255,.55);color:var(--fg)}
+  .btn.ghost:hover{border-color:#fff}
+  .note{font-size:14px;color:var(--muted);margin-top:12px}
+  ul,ol{padding-left:22px}
+  li{margin:8px 0}
+  code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
+  .card{background:var(--card);border-radius:8px;padding:24px;margin-top:40px;border-left:4px solid var(--lime)}
+  .card p{margin:0 0 16px}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid #2a2a2a;color:var(--muted);font-size:14px}
+  footer a{margin-right:16px;font-family:var(--mono);text-transform:uppercase;text-decoration:none}
+  footer p a{font-family:var(--sans);text-transform:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo-white.svg" alt="">
+    <a href="https://igamingtextlab.com/?utm_source=github&utm_medium=landing&utm_campaign=igtl-skills&utm_content=selfcheck-landing-header">iGamingTextLab</a>
+  </header>
+
+  <span class="tag">Free Claude Skill</span>
+  <h1>iGaming text<br><em>self-check</em></h1>
+  <p class="lead">Check AI-generated iGaming texts before you publish. The skill finds what the model left behind, wrong market formats and conflicting bonus terms, and lists every fact to verify. For SEOs who aren't editors.</p>
+
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest/download/iGamingTextLab-selfcheck.skill">Download the skill</a>
+    <a class="btn ghost" href="https://github.com/igamingtextlab/IGTL-SKILLS/tree/main/igtl-selfcheck">Full description on GitHub</a>
+  </div>
+  <p class="note">Open the file in Claude and click <b>Save skill</b>. Free, CC BY 4.0. Version 1.1, updated 21 December 2026.</p>
+
+  <h2>What it finds</h2>
+  <ul>
+    <li><b>Model leftovers.</b> Refusals and replies to the user such as "As an AI" or "Here is the article", in 10 languages.</li>
+    <li><b>Placeholders.</b> [Brand], {{bonus}}, XXX, TBD and source markers such as [1].</li>
+    <li><b>Market formats.</b> Numbers, currencies and dates that do not fit the country: "€10,000.50" in a German text, "12/25/2026" for the UK. Formats for 49 countries.</li>
+    <li><b>Language variant.</b> US spelling for the UK, Brazilian words for Portugal, Latin American words for Spain.</li>
+    <li><b>Conflicting terms.</b> 35x wagering in the intro and 40x in the FAQ.</li>
+    <li><b>Broken text.</b> Mixed Latin and Cyrillic letters, repeated sentences, a text that stops mid-sentence.</li>
+    <li><b>Risky promises.</b> Guaranteed winnings and "no risk".</li>
+  </ul>
+
+  <h2>What you get</h2>
+  <ul>
+    <li><b>Fix now:</b> what can be fixed without a source, with the quote and the fix.</li>
+    <li><b>Verify against the site and T&amp;C:</b> conflicting values and a table of key terms. With web search on, Claude checks them on the brand's official site and links every value it confirmed.</li>
+    <li><b>Check the logic:</b> claims and comparisons that need the question "how do we know that?".</li>
+  </ul>
+  <p class="note">The skill does not decide whether a fact is true and does not replace a native speaker or a lawyer. For market rules, use the iGamingTextLab market skills.</p>
+
+  <h2>Install</h2>
+  <ol>
+    <li>Turn on <b>Code execution and file creation</b> in Claude: Settings &gt; Capabilities. Web search is optional.</li>
+    <li><a href="https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest/download/iGamingTextLab-selfcheck.skill">Download <code>iGamingTextLab-selfcheck.skill</code></a>.</li>
+    <li>Open the file in Claude (desktop or web) and click <b>Save skill</b>.</li>
+    <li>Paste a text and write: “Use the igtl-selfcheck skill. Check this review for Germany before publishing.”</li>
+  </ol>
+
+  <div class="card">
+    <p><b>Get $40 in free credit</b> to test iGamingTextLab services — iGaming copy written or checked by our editors.</p>
+    <a class="btn primary" href="https://client.igamingtextlab.com/register?utm_source=github&utm_medium=landing&utm_campaign=igtl-skills&utm_content=selfcheck-landing-cta">Register and get $40</a>
+  </div>
+
+  <footer>
+    <a href="https://igamingtextlab.com/?utm_source=github&utm_medium=landing&utm_campaign=igtl-skills&utm_content=selfcheck-landing-footer">Website</a>
+    <a href="https://igamingtextlab.github.io/IGTL-SKILLS/">All free skills</a>
+    <a href="mailto:order@igamingtextlab.com">Email</a>
+    <a href="https://t.me/igamingtextlab">Telegram</a>
+    <p>© iGamingTextLab · <a href="https://github.com/igamingtextlab/IGTL-SKILLS/blob/main/LICENSE">CC BY 4.0</a></p>
+  </footer>
+</div>
+</body>
+</html>

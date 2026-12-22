@@ -21,6 +21,9 @@
   <a href="https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest/download/iGamingTextLab-geo-au.skill">
     <img src="https://img.shields.io/badge/%E2%AC%87%20GEO%20Australia-iGamingTextLab--geo--au.skill-black?style=for-the-badge" alt="Download iGamingTextLab-geo-au.skill" />
   </a>
+  <a href="https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest/download/iGamingTextLab-selfcheck.skill">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20Self--Check-iGamingTextLab--selfcheck.skill-black?style=for-the-badge" alt="Download iGamingTextLab-selfcheck.skill" />
+  </a>
 </p>
 
 <p align="center">
@@ -217,6 +220,41 @@ igtl-geo-au/
    skill: "Use the igtl-geo-au skill…".
 
 **[Full description, example requests and limits →](igtl-geo-au/)**
+
+### `igtl-selfcheck/`
+
+Checks **AI-generated iGaming texts before publishing**, in any language:
+casino, slot and sportsbook reviews, bonus pages, landing pages, FAQs and
+meta tags. Made for SEOs, webmasters and affiliates who aren't editors.
+
+A script finds model leftovers, placeholders, number, currency and date
+formats that don't fit the market, conflicting bonus terms and repeated or
+cut-off text, and lists every fact to verify. With web search on, Claude
+checks key terms on the brand's official site. It doesn't decide whether a
+fact is true and doesn't replace a native speaker or a lawyer.
+
+```
+igtl-selfcheck/
+├── SKILL.md                         # workflow, report format, rules for facts
+├── README.md                        # full description (not included in the .skill file)
+└── scripts/
+    └── selfcheck.py                 # the mechanical check, no network access
+```
+
+<p>
+  <a href="https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest/download/iGamingTextLab-selfcheck.skill">
+    <img src="https://img.shields.io/badge/Download-iGamingTextLab--selfcheck.skill-black?style=for-the-badge" alt="Download .skill" />
+  </a>
+</p>
+
+**Install:**
+1. Download `iGamingTextLab-selfcheck.skill` from
+   [**Releases**](https://github.com/igamingtextlab/IGTL-SKILLS/releases/latest).
+2. Open the file in Claude (desktop or web) and click **Save skill**.
+3. Done — paste a text and ask Claude to check it before publishing, or name
+   the skill: "Use the igtl-selfcheck skill…".
+
+**[Full description, example request and limits →](igtl-selfcheck/)**
 
 More skills land here over time — watch the repo to get notified.
 

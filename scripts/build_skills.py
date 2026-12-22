@@ -25,6 +25,7 @@ SKILLS = {
     "igtl-geo-germany": "iGamingTextLab-geo-germany.skill",
     "igtl-geo-uk": "iGamingTextLab-geo-uk.skill",
     "igtl-geo-au": "iGamingTextLab-geo-au.skill",
+    "igtl-selfcheck": "iGamingTextLab-selfcheck.skill",
 }
 
 ROOT = Path(__file__).resolve().parent.parent
